@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pemilahan Sampah Pintar 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗑️ Sistem Pemilahan Sampah Otomatis</h1>
+            <p>Visualisasi 3D & Simulasi IoT</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Panel Kontrol -->
+            <div class="control-panel">
+                <h2>Panel Kontrol</h2>
+                
+                <div class="section">
+                    <h3>Simulasi Pembuangan Sampah</h3>
+                    <select id="trash-type">
+                        <option value="">-- Pilih Jenis Sampah --</option>
+                        <option value="plastic">Plastik Kemasan</option>
+                        <option value="bottle">Botol Plastik</option>
+                        <option value="bottle-with-water">Botol Berisi Air ⚠️</option>
+                        <option value="wrong-item">Sampah Organik (Salah)</option>
+                    </select>
+                    <button id="throw-trash" class="btn-primary">Buang Sampah</button>
+                </div>
+
+                <div class="section">
+                    <h3>Status Tong Sampah</h3>
+                    <div class="bin-status">
+                        <div class="bin-info">
+                            <strong>Tong 1 (Input):</strong>
+                            <div class="progress-bar">
+                                <div id="bin1-fill" class="progress-fill"></div>
+                            </div>
+                            <span id="bin1-status">0%</span>
+                        </div>
+                        <div class="bin-info">
+                            <strong>Tong 2 (Plastik):</strong>
+                            <div class="progress-bar">
+                                <div id="bin2-fill" class="progress-fill"></div>
+                            </div>
+                            <span id="bin2-status">0%</span>
+                        </div>
+                        <div class="bin-info">
+                            <strong>Tong 3 (Botol):</strong>
+                            <div class="progress-bar">
+                                <div id="bin3-fill" class="progress-fill"></div>
+                            </div>
+                            <span id="bin3-status">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Panduan Pembuangan</h3>
+                    <div class="guidelines">
+                        <p>✓ Botol harus dikosongkan dari air</p>
+                        <p>✓ Sisa makanan harus dibersihkan</p>
+                        <p>✓ Pastikan sampah sesuai kategori</p>
+                        <p>✓ Lipat kemasan plastik untuk hemat ruang</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Notifikasi</h3>
+                    <div id="notification-panel" class="notification-panel">
+                        <p class="no-notif">Belum ada notifikasi</p>
+                    </div>
+                    <button id="clear-notif" class="btn-secondary">Hapus Notifikasi</button>
+                </div>
+
+                <div class="section">
+                    <h3>Simulasi Kontrol</h3>
+                    <button id="reset-bins" class="btn-secondary">Reset Semua Tong</button>
+                    <button id="toggle-camera" class="btn-secondary">Toggle Kamera View</button>
+                </div>
+            </div>
+
+            <!-- Canvas 3D -->
+            <div class="canvas-container">
+                <div id="scene-container"></div>
+                <div class="scene-info">
+                    <h3>Visualisasi 3D</h3>
+                    <p>Drag mouse untuk rotasi | Scroll untuk zoom</p>
+                    <div id="sensor-status" class="sensor-status">
+                        <span>📷 Kamera: Aktif</span>
+                        <span>🔍 Sensor Material: Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h4>Total Sampah Diproses</h4>
+                <span id="total-processed">0</span>
+            </div>
+            <div class="stat-card">
+                <h4>Plastik Terkumpul</h4>
+                <span id="plastic-count">0</span>
+            </div>
+            <div class="stat-card">
+                <h4>Botol Terkumpul</h4>
+                <span id="bottle-count">0</span>
+            </div>
+            <div class="stat-card">
+                <h4>Sampah Dikembalikan</h4>
+                <span id="rejected-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
